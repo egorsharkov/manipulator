@@ -12,8 +12,22 @@ find_package(ament_cmake REQUIRED)
 find_package(trajectory_msgs REQUIRED)
 find_package(control_msgs REQUIRED)
 
-add_executable(controller src/manipulator_commander.cpp)
+add_executable(controller src/manipulator_terminal.cpp)
 ament_target_dependencies(controller
+  rclcpp
+  rclcpp_action
+  trajectory_msgs
+  control_msgs
+)
+add_executable(terminal src/terminal_reader.cpp)
+ament_target_dependencies(terminal
+  rclcpp
+  rclcpp_action
+  trajectory_msgs
+  control_msgs
+)
+add_executable(commander src/manipulator_commander.cpp)
+ament_target_dependencies(commander
   rclcpp
   rclcpp_action
   trajectory_msgs
@@ -35,7 +49,10 @@ if(BUILD_TESTING)
   set(ament_cmake_cpplint_FOUND TRUE)
   ament_lint_auto_find_test_dependencies()
 endif()
-install(TARGETS controller
+install(TARGETS 
+  controller
+  commander
+  terminal
   DESTINATION lib/${PROJECT_NAME}
 )
 install(DIRECTORY launch urdf worlds config  DESTINATION share/${PROJECT_NAME})
